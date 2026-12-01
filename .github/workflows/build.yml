@@ -23,13 +23,16 @@ jobs:
           restore-keys: idf-components-
 
       - name: Verify toolchain
+        shell: bash
         run: |
+          . /opt/esp/idf/export.sh
           idf.py --version
           openssl version
 
       - name: Build N16R8
         shell: bash
         run: |
+          . /opt/esp/idf/export.sh
           idf.py -B build_n16r8 \
             -D IDF_TARGET=esp32s3 \
             -D SDKCONFIG=build_n16r8/sdkconfig \
@@ -40,6 +43,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          . /opt/esp/idf/export.sh
           mkdir -p artifacts
           cp build_n16r8/bootloader/bootloader.bin artifacts/
           cp build_n16r8/partition_table/partition-table.bin artifacts/
